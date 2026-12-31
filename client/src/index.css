@@ -274,6 +274,81 @@
     padding-bottom: 1.25rem;
     margin-bottom: 2rem;
     border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .section-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1.5px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-gradient-h);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .section-heading[data-seen]::after {
+    width: 5rem;
+  }
+  /* The gradient sits behind the text and slides across on hover */
+  .section-heading h2 {
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2) 50%, var(--foreground) 50%) 100% 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.5s ease;
+  }
+  .section-heading[data-seen] h2 {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .section-heading:hover::after {
+      width: 100%;
+    }
+    .section-heading:hover h2 {
+      background-position: 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-heading::after,
+    .section-heading h2 {
+      transition: none;
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  /* Header links: highlight and underline on hover */
+  .nav-link {
+    border-radius: 0.5rem;
+    color: var(--muted-foreground);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .nav-link[aria-current] {
+    color: var(--foreground);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-gradient-h);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav-link:hover {
+    color: var(--foreground);
+    background: rgba(var(--accent-1-rgb), 0.12);
+  }
+  .nav-link:not([aria-current]):hover::after {
+    transform: scaleX(1);
   }
 
   /* Label on the left, content on the right. Used for skills, jobs and school. */
@@ -414,57 +489,122 @@
     border-color: oklch(1 0 0 / 40%);
   }
 
-  /* Resume page: uses the whole screen width */
+  /* Resume page. The sheet fills small screens and stops at a comfortable
+     reading width on large ones. Text size follows the screen a little. */
   .resume-page {
-    width: 100%;
-    padding: calc(var(--nav-height) + 1.5rem) clamp(0.75rem, 2vw, 2rem) var(--section-space);
+    width: min(100% - clamp(1rem, 4vw, 4rem), 60rem);
+    margin-inline: auto;
+    padding-top: calc(var(--nav-height) + clamp(1rem, 3vw, 2.5rem));
+  }
+  .resume-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
   }
   .resume-sheet {
-    position: relative;
+    --resume-green: #14532d;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    border-radius: 6px;
     background: #fff;
-    border-radius: 4px;
-    overflow: hidden;
+    color: #1f2328;
+    font-size: clamp(0.94rem, 0.88rem + 0.2vw, 1.03rem);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
   }
-  .resume-sheet + .resume-sheet {
-    margin-top: 1rem;
+  .resume-sheet header {
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--resume-green);
   }
-  .resume-sheet canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
+  .resume-name {
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--resume-green);
+    margin-bottom: 0.5rem;
   }
-  .resume-sheet > a {
-    position: absolute;
-    z-index: 2;
-    border-radius: 2px;
+  .resume-sheet h2 {
+    margin: 1.75rem 0 0.75rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #c5d3ca;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--resume-green);
   }
-  .resume-text {
-    position: absolute;
-    inset: 0;
-    line-height: 1;
-    text-align: initial;
-    text-size-adjust: none;
-    forced-color-adjust: none;
-    --min-font-size: 1;
-    --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
-    --min-font-size-inv: calc(1 / var(--min-font-size));
+  .resume-sheet h3 {
+    font-family: inherit;
+    font-size: 1.04em;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #111;
   }
-  .resume-text :is(span, br) {
-    position: absolute;
-    color: transparent;
-    white-space: pre;
-    transform-origin: 0% 0%;
+  .resume-sheet a {
+    text-decoration: underline;
+    text-decoration-color: #9db5a6;
+    text-underline-offset: 3px;
   }
-  .resume-text > :not(.markedContent),
-  .resume-text .markedContent span:not(.markedContent) {
-    --font-height: 0;
-    font-size: calc(var(--text-scale-factor) * var(--font-height));
-    --scale-x: 1;
-    --rotate: 0deg;
-    transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  .resume-sheet a:hover {
+    color: var(--resume-green);
+    text-decoration-color: currentColor;
   }
-  .resume-text .markedContent {
-    display: contents;
+  /* Items sit on one line with dividers, and stack on phones */
+  .resume-inline {
+    display: flex;
+    flex-direction: column;
+    color: #4a5159;
+  }
+  .resume-row {
+    display: flex;
+    flex-direction: column;
+  }
+  .resume-row > span {
+    color: #4a5159;
+    white-space: nowrap;
+  }
+  @media (min-width: 640px) {
+    /* Every item has a divider on its left. The clip hides the one that
+       starts each line, so wrapped lines stay aligned. */
+    .resume-inline {
+      flex-flow: row wrap;
+      margin-left: calc(-0.7em - 1px);
+      clip-path: inset(0 0 0 calc(0.7em + 1px));
+    }
+    .resume-inline > li {
+      padding-inline: 0.7em;
+      background: linear-gradient(#9aa3ab, #9aa3ab) 0 50% / 1px 1em no-repeat;
+    }
+    .resume-row {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+  }
+  .resume-entry + .resume-entry {
+    margin-top: 1.4rem;
+  }
+  .resume-company {
+    font-style: italic;
+    color: var(--resume-green);
+  }
+  .resume-points {
+    list-style: disc;
+    margin-top: 0.4rem;
+    padding-left: 1.2rem;
+  }
+  .resume-points > li + li,
+  .resume-skill + .resume-skill {
+    margin-top: 0.35rem;
+  }
+  .resume-degree + .resume-degree {
+    margin-top: 0.75rem;
   }
 
   /* Fluid spacing helpers */

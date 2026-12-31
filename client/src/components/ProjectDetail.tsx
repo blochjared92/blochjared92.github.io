@@ -10,6 +10,7 @@ import { projects, getProject } from "@/data/projects";
 import { ArrowLeft, ArrowRight, Github, ExternalLink, CheckCircle2, Circle, Zap, Compass, Info } from "lucide-react";
 import NotFound from "@/pages/NotFound";
 import CountUp from "@/components/CountUp";
+import SectionHeading from "@/components/SectionHeading";
 
 const section = {
   hidden: { opacity: 0, y: 20 },
@@ -46,7 +47,7 @@ function DecisionsSection({
       animate="show"
       className="mb-[clamp(2.5rem,4vw,3.5rem)]"
     >
-      <h2 className="fluid-h3 font-bold mb-5">{title}</h2>
+      <SectionHeading title={title} />
       <div ref={ref} className="relative pl-6">
         {/* Track */}
         <div className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full" style={{ background: `${accent}22` }} />
@@ -200,9 +201,7 @@ function ProjectContent({
 
           {/* Key features (or, for a concept project, the planned approach) */}
           <motion.section custom={4} variants={section} initial="hidden" animate="show" className="mb-[clamp(2.5rem,4vw,3.5rem)]">
-            <h2 className="fluid-h3 font-bold mb-5">
-              {isConcept ? "Planned Approach" : "Key Features"}
-            </h2>
+            <SectionHeading title={isConcept ? "Planned Approach" : "Key Features"} />
             <ul className="space-y-3">
               {project.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-3">

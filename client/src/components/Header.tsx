@@ -89,12 +89,8 @@ export default function Header() {
                 <li key={url} className="relative">
                   <Link
                     href={url}
-                    className="relative inline-flex px-3 py-2 text-sm transition-colors duration-200"
-                    style={{
-                      color: isActive(url)
-                        ? "var(--foreground)"
-                        : "var(--muted-foreground)",
-                    }}
+                    className="nav-link relative inline-flex px-3 py-2 text-sm"
+                    aria-current={isActive(url) ? "page" : undefined}
                   >
                     {name}
                   </Link>
