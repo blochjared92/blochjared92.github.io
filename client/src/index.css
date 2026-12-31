@@ -489,10 +489,12 @@
     border-color: oklch(1 0 0 / 40%);
   }
 
-  /* Resume page. The sheet fills small screens and stops at a comfortable
-     reading width on large ones. Text size follows the screen a little. */
+  /* Resume page. The sheet fills small screens and stops at about the
+     width of a printed page on large ones. Text runs from about 13px on
+     phones to 14.5px on desktops, and bullets, dates and contact details
+     are a step smaller. */
   .resume-page {
-    width: min(100% - clamp(1rem, 4vw, 4rem), 60rem);
+    width: min(100% - clamp(1rem, 4vw, 4rem), 53rem);
     margin-inline: auto;
     padding-top: calc(var(--nav-height) + clamp(1rem, 3vw, 2.5rem));
   }
@@ -505,12 +507,12 @@
   }
   .resume-sheet {
     --resume-green: #14532d;
-    padding: clamp(1.25rem, 5vw, 4rem);
+    padding: clamp(1.25rem, 6vw, 4rem);
     border-radius: 6px;
     background: #fff;
     color: #1f2328;
-    font-size: clamp(0.94rem, 0.88rem + 0.2vw, 1.03rem);
-    line-height: 1.55;
+    font-size: clamp(0.82rem, 0.78rem + 0.2vw, 0.9rem);
+    line-height: 1.5;
     overflow-wrap: anywhere;
   }
   .resume-sheet header {
@@ -518,7 +520,7 @@
     border-bottom: 2px solid var(--resume-green);
   }
   .resume-name {
-    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    font-size: clamp(1.4rem, 1rem + 2.2vw, 2.25rem);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.08em;
@@ -527,13 +529,13 @@
     margin-bottom: 0.5rem;
   }
   .resume-sheet h2 {
-    margin: 1.75rem 0 0.75rem;
+    margin: 1.6rem 0 0.6rem;
     padding-bottom: 0.3rem;
     border-bottom: 1px solid #c5d3ca;
     font-family: inherit;
-    font-size: 1em;
+    font-size: 0.9em;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--resume-green);
   }
@@ -554,32 +556,30 @@
     color: var(--resume-green);
     text-decoration-color: currentColor;
   }
-  /* Items sit on one line with dividers, and stack on phones */
+  /* Items flow with dividers between them. Every item has one on its left,
+     and the clip hides the one that starts each line. */
   .resume-inline {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    margin-left: calc(-0.7em - 1px);
+    clip-path: inset(0 0 0 calc(0.7em + 1px));
+    font-size: 0.9em;
     color: #4a5159;
+  }
+  .resume-inline > li {
+    padding-inline: 0.7em;
+    background: linear-gradient(#9aa3ab, #9aa3ab) 0 50% / 1px 1em no-repeat;
   }
   .resume-row {
     display: flex;
     flex-direction: column;
   }
   .resume-row > span {
+    font-size: 0.88em;
     color: #4a5159;
     white-space: nowrap;
   }
   @media (min-width: 640px) {
-    /* Every item has a divider on its left. The clip hides the one that
-       starts each line, so wrapped lines stay aligned. */
-    .resume-inline {
-      flex-flow: row wrap;
-      margin-left: calc(-0.7em - 1px);
-      clip-path: inset(0 0 0 calc(0.7em + 1px));
-    }
-    .resume-inline > li {
-      padding-inline: 0.7em;
-      background: linear-gradient(#9aa3ab, #9aa3ab) 0 50% / 1px 1em no-repeat;
-    }
     .resume-row {
       flex-direction: row;
       align-items: baseline;
@@ -588,7 +588,7 @@
     }
   }
   .resume-entry + .resume-entry {
-    margin-top: 1.4rem;
+    margin-top: 1.2rem;
   }
   .resume-company {
     font-style: italic;
@@ -596,8 +596,9 @@
   }
   .resume-points {
     list-style: disc;
-    margin-top: 0.4rem;
-    padding-left: 1.2rem;
+    margin-top: 0.35rem;
+    padding-left: 1.1rem;
+    font-size: 0.92em;
   }
   .resume-points > li + li,
   .resume-skill + .resume-skill {
