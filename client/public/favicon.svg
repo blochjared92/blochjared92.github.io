@@ -1,12 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#g)"/>
-  <text x="32" y="34" text-anchor="middle" dominant-baseline="central"
-        font-family="Syne, Segoe UI, Arial, sans-serif" font-weight="800"
-        font-size="27" fill="#ffffff" letter-spacing="-1">JB</text>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <path d="M40.36 35.49V14.5H47.45V35.97Q47.45 38.69 46.46 41.14Q45.48 43.59 43.53 45.48Q41.59 47.37 38.74 48.43Q35.89 49.5 32.11 49.5Q29.18 49.5 26.43 48.75Q23.69 48.01 21.51 46.49Q19.32 44.97 17.99 42.65Q16.66 40.34 16.55 37.19H23.26Q23.85 40.23 26.27 41.8Q28.7 43.37 32.11 43.37Q35.04 43.37 36.85 42.33Q38.66 41.3 39.51 39.51Q40.36 37.73 40.36 35.49Z" fill="#fff"/>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
   <title id="title">Deployment architecture for this portfolio site</title>
-  <desc id="desc">React and TypeScript source is built with Vite into static assets, packaged into a Docker image, served by a small Express container, and exposed through a reverse proxy on self-hosted infrastructure.</desc>
+  <desc id="desc">React and TypeScript source is built with Vite into static assets, deployed by GitHub Actions, and served by GitHub Pages. A containerized, self-hosted homelab deployment is planned.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1220"/>
@@ -26,7 +26,7 @@
   </g>
 
   <text x="40" y="46" font-family="Fira Code, ui-monospace, monospace" font-size="13" letter-spacing="2" fill="#8b93a8">DEPLOY PIPELINE</text>
-  <text x="40" y="72" font-family="Syne, ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#e6ecf7">Source → Build → Container → Edge</text>
+  <text x="40" y="72" font-family="Syne, ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#e6ecf7">Source → Build → Deploy → Pages</text>
 
   <!-- Stage boxes -->
   <g font-family="Fira Code, ui-monospace, monospace" font-size="13">
@@ -40,19 +40,19 @@
     <rect x="230" y="150" width="150" height="92" rx="12" fill="#111a2e" stroke="#3b82f6" stroke-opacity="0.45"/>
     <text x="255" y="182" fill="#3b82f6" font-size="11" letter-spacing="1.5">02 · BUILD</text>
     <text x="255" y="206" fill="#e6ecf7" font-size="14" font-weight="600">vite build</text>
-    <text x="255" y="224" fill="#8b93a8" font-size="11">181KB JS+CSS gzip</text>
+    <text x="255" y="224" fill="#8b93a8" font-size="11">169KB JS+CSS gzip</text>
 
     <!-- 3 -->
     <rect x="420" y="150" width="150" height="92" rx="12" fill="#111a2e" stroke="#8b5cf6" stroke-opacity="0.5"/>
-    <text x="445" y="182" fill="#8b5cf6" font-size="11" letter-spacing="1.5">03 · PACKAGE</text>
-    <text x="445" y="206" fill="#e6ecf7" font-size="14" font-weight="600">Docker image</text>
-    <text x="445" y="224" fill="#8b93a8" font-size="11">Node + Express</text>
+    <text x="445" y="182" fill="#8b5cf6" font-size="11" letter-spacing="1.5">03 · DEPLOY</text>
+    <text x="445" y="206" fill="#e6ecf7" font-size="14" font-weight="600">GitHub Actions</text>
+    <text x="445" y="224" fill="#8b93a8" font-size="11">On push to main</text>
 
     <!-- 4 -->
     <rect x="610" y="150" width="150" height="92" rx="12" fill="#111a2e" stroke="#8b5cf6" stroke-opacity="0.5"/>
     <text x="635" y="182" fill="#8b5cf6" font-size="11" letter-spacing="1.5">04 · SERVE</text>
-    <text x="635" y="206" fill="#e6ecf7" font-size="14" font-weight="600">Reverse proxy</text>
-    <text x="635" y="224" fill="#8b93a8" font-size="11">Self-hosted</text>
+    <text x="635" y="206" fill="#e6ecf7" font-size="14" font-weight="600">GitHub Pages</text>
+    <text x="635" y="224" fill="#8b93a8" font-size="11">Homelab planned</text>
 
     <!-- arrows -->
     <line x1="190" y1="196" x2="226" y2="196" stroke="#8b93a8" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -66,6 +66,6 @@
     <text x="66" y="320" fill="#8b5cf6" font-size="11" letter-spacing="1.5">FROM THE BUILD AUDIT</text>
     <text x="66" y="346" fill="#e6ecf7" font-size="14">$ vite build  →  built index.html: 368KB (before) → 1.2KB (after)</text>
     <text x="66" y="368" fill="#8b93a8" font-size="12">An unconditional dev-tooling plugin was inlining its runtime into every page.</text>
-    <text x="66" y="386" fill="#8b93a8" font-size="12">Gated it to dev-only in vite.config.ts — same behavior, ~367KB lighter per load.</text>
+    <text x="66" y="386" fill="#8b93a8" font-size="12">Gated it to dev-only in vite.config.ts: same behavior, ~367KB lighter per load.</text>
   </g>
 </svg>

@@ -19,7 +19,7 @@ export default function Loader({ onFinish }: LoaderProps) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const done = setTimeout(() => setVisible(false), 2300);
+    const done = setTimeout(() => setVisible(false), 1000);
     return () => clearTimeout(done);
   }, []);
 
@@ -33,7 +33,7 @@ export default function Loader({ onFinish }: LoaderProps) {
           style={{ background: "var(--background)" }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
+          transition={{ duration: 0.3, ease: EASE }}
         >
           {/* Name */}
           <div className="flex items-end overflow-hidden" aria-label={NAME}>
@@ -50,7 +50,7 @@ export default function Loader({ onFinish }: LoaderProps) {
                 }}
                 initial={{ y: "110%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.15 + i * 0.06, ease: EASE }}
+                transition={{ duration: 0.5, delay: i * 0.03, ease: EASE }}
               >
                 {ch}
               </motion.span>
@@ -63,19 +63,8 @@ export default function Loader({ onFinish }: LoaderProps) {
             style={{ background: "var(--accent-gradient-h)", transformOrigin: "left" }}
             initial={{ scaleX: 0, width: "min(70vw, 360px)" }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 + letters.length * 0.06, ease: EASE }}
+            transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
           />
-
-          {/* Welcome tag */}
-          <motion.p
-            className="mt-6 tracking-[0.35em] uppercase"
-            style={{ fontFamily: "Fira Code, monospace", fontSize: "0.7rem", color: "var(--muted-foreground)" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.35 + letters.length * 0.06 }}
-          >
-            Welcome
-          </motion.p>
         </motion.div>
       )}
     </AnimatePresence>

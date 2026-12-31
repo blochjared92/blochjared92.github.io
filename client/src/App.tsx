@@ -5,7 +5,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Route, Switch, Redirect, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-// Home stays eager — it's what most visitors land on first, and there's
+// Home stays eager - it's what most visitors land on first, and there's
 // no benefit to a Suspense flash on the single most common page. Every
 // other route lazy-loads its own chunk on first visit instead of
 // shipping in the one JS bundle everyone downloads up front.
@@ -22,6 +22,7 @@ const About = lazy(() => import("./pages/About"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ProjectDetail = lazy(() => import("./components/ProjectDetail"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const Resume = lazy(() => import("./pages/Resume"));
 const Writing = lazy(() => import("./pages/Writing"));
 const WritingPost = lazy(() => import("./pages/WritingPost"));
 
@@ -43,7 +44,7 @@ function ScrollToTop() {
   return null;
 }
 
-/* Drives the starfield parallax (far layer — slower than the particle
+/* Drives the starfield parallax (far layer - slower than the particle
    canvas) via a CSS variable. Disabled for reduced-motion users. */
 function StarParallax() {
   useEffect(() => {
@@ -68,6 +69,7 @@ function Router() {
     <Switch location={location}>
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
+      <Route path="/resume" component={Resume} />
       <Route path="/project/:id" component={ProjectDetail} />
       <Route path="/projects" component={ProjectsPage} />
       <Route path="/writing/:slug" component={WritingPost} />
@@ -75,7 +77,6 @@ function Router() {
       {/* Redirect legacy routes to their new homes */}
       <Route path="/personal"><Redirect to="/about" /></Route>
       <Route path="/about-site"><Redirect to="/about" /></Route>
-      <Route path="/resume"><Redirect to="/about" /></Route>
       <Route component={NotFound} />
     </Switch>
   );
@@ -105,7 +106,7 @@ function App() {
             <SpotlightTracker />
             {loading && <Loader onFinish={finishLoading} />}
             <div className="min-h-screen relative flex flex-col">
-              {/* Particle background — desktop / capable devices only */}
+              {/* Particle background - desktop / capable devices only */}
               {heavyEffects && (
                 <div className="fixed inset-0 pointer-events-none z-0">
                   <ParticleField count={50} />

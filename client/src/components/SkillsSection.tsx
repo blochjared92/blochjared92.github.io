@@ -1,13 +1,9 @@
 /* ============================================================
-   DESIGN: Dark Ops Dashboard — Skills & Toolchain
-   Tag-pill grid grouped by category, each skill shows its brand
-   icon (via Simple Icons CDN). Spotlight cards + hover reactions.
+   Tools grouped by category, one row each. Brand icons come from
+   the Simple Icons CDN.
    ============================================================ */
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import { Cloud } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { EASE } from "@/lib/motion";
 
 /* Map each skill to a Simple Icons slug + brand hex.
    Icons are served as SVGs from cdn.simpleicons.org.
@@ -16,57 +12,58 @@ type Skill = { name: string; slug?: string; hex?: string; cloud?: boolean };
 
 const skillCategories: { label: string; skills: Skill[] }[] = [
   {
-    label: "Container Orchestration",
+    label: "Containers",
     skills: [
       { name: "OpenShift", slug: "redhatopenshift", hex: "EE0000" },
       { name: "Kubernetes", slug: "kubernetes", hex: "326CE5" },
       { name: "Docker", slug: "docker", hex: "2496ED" },
-      { name: "Helm", slug: "helm", hex: "0F1689" },
-      { name: "Podman", slug: "podman", hex: "892CA0" },
+      { name: "Helm", slug: "helm", hex: "7C8CFF" },
+      { name: "Podman", slug: "podman", hex: "B867CC" },
     ],
   },
   {
-    label: "CI/CD & Automation",
+    label: "CI/CD and automation",
     skills: [
       { name: "GitHub Actions", slug: "githubactions", hex: "2088FF" },
       { name: "Jenkins", slug: "jenkins", hex: "D24939" },
+      { name: "Tekton / OpenShift Pipelines", slug: "tekton", hex: "FD495C" },
       { name: "ArgoCD", slug: "argo", hex: "EF7B4D" },
       { name: "Ansible", slug: "ansible", hex: "EE0000" },
     ],
   },
   {
-    label: "Infrastructure as Code",
+    label: "Infrastructure as code",
     skills: [
       { name: "Terraform", slug: "terraform", hex: "7B42BC" },
-      { name: "CloudFormation", cloud: true },
       { name: "Kustomize", slug: "kubernetes", hex: "326CE5" },
       { name: "YAML", slug: "yaml", hex: "CB171E" },
     ],
   },
   {
-    label: "Monitoring & Observability",
+    label: "Monitoring",
     skills: [
       { name: "Prometheus", slug: "prometheus", hex: "E6522C" },
       { name: "Grafana", slug: "grafana", hex: "F46800" },
-      { name: "ELK Stack", slug: "elastic", hex: "005571" },
+      { name: "Instana" },
+      { name: "AppDynamics" },
+      { name: "Splunk", slug: "splunk", hex: "FFFFFF" },
       { name: "Jaeger", slug: "jaeger", hex: "66CFE3" },
       { name: "AlertManager", slug: "prometheus", hex: "E6522C" },
     ],
   },
   {
-    label: "Cloud Platforms",
+    label: "Cloud and messaging",
     skills: [
       { name: "AWS", cloud: true },
       { name: "Azure", cloud: true },
-      { name: "GCP", slug: "googlecloud", hex: "4285F4" },
+      { name: "Apache Kafka", slug: "apachekafka", hex: "FFFFFF" },
     ],
   },
   {
-    label: "Programming & Scripting",
+    label: "Languages",
     skills: [
       { name: "Python", slug: "python", hex: "3776AB" },
       { name: "Bash", slug: "gnubash", hex: "4EAA25" },
-      { name: "Go", slug: "go", hex: "00ADD8" },
       { name: "JavaScript", slug: "javascript", hex: "F7DF1E" },
       { name: "Java/Kotlin", slug: "kotlin", hex: "7F52FF" },
     ],
@@ -76,12 +73,11 @@ const skillCategories: { label: string; skills: Skill[] }[] = [
 function SkillPill({ skill }: { skill: Skill }) {
   return (
     <span
-      className="skill-pill inline-flex items-center gap-2 rounded-2xl border px-3 py-1.5 text-sm font-medium"
+      className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm"
       style={{
         color: "var(--foreground)",
-        borderColor: "rgba(var(--accent-1-rgb),0.28)",
-        background: "rgba(var(--accent-1-rgb),0.06)",
-        fontFamily: "Fira Code, monospace",
+        borderColor: "var(--border)",
+        background: "color-mix(in srgb, var(--card) 60%, transparent)",
       }}
     >
       {skill.slug ? (
@@ -106,42 +102,22 @@ function SkillPill({ skill }: { skill: Skill }) {
 }
 
 export default function SkillsSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="skills" className="relative fluid-section overflow-hidden">
-      <div className="absolute top-1/2 right-1/4 w-[400px] h-[400px] rounded-full opacity-[0.04] bg-blue-500 blur-[100px] pointer-events-none" />
-
-      <div ref={ref} className="container mx-auto">
-        {/* Section header */}
-        <SectionHeading index="02" label="SKILLS" title="Skills &amp; Toolchain" />
-
-        {/* Category grid */}
-        <div className="grid md:grid-cols-2 gap-[clamp(1rem,2vw,1.5rem)]">
-          {skillCategories.map((cat, i) => (
-            <motion.div
-              key={cat.label}
-              className="spotlight rounded-xl p-[clamp(1rem,1.5vw,1.5rem)] border bg-secondary/30 backdrop-blur-sm"
-              style={{ borderColor: "var(--border)" }}
-              initial={{ opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-            >
-              <h3
-                className="fluid-h4 font-bold mb-[clamp(0.75rem,1vw,1rem)] accent-text inline-block"
-                style={{ fontFamily: "Syne, sans-serif" }}
-              >
-                {cat.label}
-              </h3>
-              <div className="flex flex-wrap gap-[clamp(0.5rem,1vw,0.75rem)]">
+    <section id="skills" className="section">
+      <div className="container">
+        <SectionHeading title="What I work with" />
+        <dl>
+          {skillCategories.map((cat) => (
+            <div key={cat.label} className="list-row md:grid-cols-[14rem_minmax(0,1fr)]">
+              <dt className="fluid-body font-medium text-foreground">{cat.label}</dt>
+              <dd className="flex flex-wrap gap-2">
                 {cat.skills.map((skill) => (
                   <SkillPill key={skill.name} skill={skill} />
                 ))}
-              </div>
-            </motion.div>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

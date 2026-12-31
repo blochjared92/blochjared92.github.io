@@ -211,7 +211,7 @@ export default defineConfig(({ command }) => ({
     // Manus's in-browser preview/edit overlay. It unconditionally inlines a
     // ~350KB runtime bundle into index.html, which has no purpose outside
     // the Manus dev/preview host and otherwise just bloats every real page
-    // load — keep it out of `vite build` output entirely.
+    // load - keep it out of `vite build` output entirely.
     ...(command === "serve" ? [vitePluginManusRuntime()] : []),
     vitePluginManusDebugCollector(),
     vitePluginStorageProxy(),

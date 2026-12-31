@@ -1,5 +1,5 @@
 /* ============================================================
-   /writing — index of posts. Only published (non-draft) posts
+   /writing - index of posts. Only published (non-draft) posts
    are listed here; draft posts stay reachable at /writing/:slug
    directly so they can be previewed before going live.
    ============================================================ */
@@ -46,7 +46,7 @@ export default function Writing() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            Nothing published yet — check back soon.
+            Nothing published yet. Check back soon.
           </motion.p>
         ) : (
           <motion.div

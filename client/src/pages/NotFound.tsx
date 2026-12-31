@@ -19,7 +19,7 @@ export default function NotFound() {
           Page Not Found
         </h1>
         <p className="fluid-body text-muted-foreground mb-8">
-          The page you're looking for doesn't exist — it may have been moved or deleted.
+          The page you're looking for doesn't exist. It may have been moved or deleted.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link

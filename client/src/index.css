@@ -1,17 +1,10 @@
 /* ============================================================
-   DESIGN PHILOSOPHY: Dark Ops Dashboard / Cyberpunk Mission Control
-   - Deep space black background (#080c14) with electric blue glow accents
-   - Glassmorphism panels with blue glow borders
-   - Syne (display) + Fira Code (mono) + Inter (body)
-   - Animated pipeline connectors, scroll-triggered reveals
-   - RESTRAINED PALETTE: white + blue (#3b82f6) + purple (#8b5cf6) only.
-     The signature accent is a blue→purple gradient. No green/amber/
-     red/cyan — accent color appears sparingly, mostly on interaction.
-   ============================================================ */
+   Site styles. Dark background, one blue-to-purple accent.
+   Headings are Syne, everything else is Inter.
 
-/* --- Signature accent tokens (single source of truth) ---------------
-   Use these everywhere instead of hard-coded hexes so the palette stays
-   consistent. --accent-1 = blue, --accent-2 = purple. */
+   Spacing: --section-space is the only gap between sections.
+   Change it here and every page follows.
+   ============================================================ */
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -60,9 +53,11 @@
 
 :root {
   --radius: 0.5rem;
-  /* Header sizing — fixed terminal-bar height, always visible */
+  /* Header sizing - fixed terminal-bar height, always visible */
   --nav-height: 72px;
-  /* Signature accent palette — blue → purple */
+  --section-space: clamp(3.5rem, 7vw, 6rem);
+  --link: #93b4fb;            /* readable blue for text links */
+  /* Signature accent palette - blue → purple */
   --accent-1: #3b82f6;        /* blue */
   --accent-2: #8b5cf6;        /* purple */
   --accent-1-rgb: 59, 130, 246;
@@ -123,7 +118,7 @@
 
   /* Continuous starfield applied to the whole page background.
      A single, seamless dark-blue base (#0f172a) with layered radial-gradient
-     "stars" that twinkle — extended consistently across the entire document
+     "stars" that twinkle - extended consistently across the entire document
      so there is no seam between the header and the rest of the page. */
   body::before {
     content: "";
@@ -205,7 +200,7 @@
     margin-right: auto;
     padding-left: clamp(1rem, 3vw, 2.5rem);
     padding-right: clamp(1rem, 3vw, 2.5rem);
-    max-width: min(92vw, 1400px);
+    max-width: 1200px;
   }
   @media (min-width: 640px) {
     .container {
@@ -227,7 +222,7 @@
     letter-spacing: -0.02em;
   }
   .fluid-h1 {
-    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-size: clamp(2.5rem, 5vw, 4rem);
     line-height: 1.1;
     letter-spacing: -0.02em;
   }
@@ -237,28 +232,182 @@
     letter-spacing: -0.01em;
   }
   .fluid-h3 {
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
     line-height: 1.2;
   }
   .fluid-h4 {
-    font-size: clamp(1.2rem, 2vw, 1.75rem);
-    line-height: 1.25;
+    font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+    line-height: 1.35;
   }
   .fluid-body-lg {
     font-size: clamp(1.1rem, 1.3vw, 1.35rem);
     line-height: 1.6;
   }
   .fluid-body {
-    font-size: clamp(1rem, 1.1vw, 1.15rem);
+    font-size: clamp(1rem, 1.1vw, 1.08rem);
     line-height: 1.65;
   }
   .fluid-small {
-    font-size: clamp(0.85rem, 0.9vw, 0.95rem);
+    font-size: 0.95rem;
     line-height: 1.6;
   }
   .fluid-xs {
     font-size: clamp(0.7rem, 0.7vw, 0.8rem);
     line-height: 1.5;
+  }
+
+  /* Page layout */
+  .section {
+    padding-top: var(--section-space);
+  }
+  .page-top {
+    padding-top: calc(var(--nav-height) + clamp(2rem, 6vw, 5rem));
+  }
+  .page-bottom {
+    padding-bottom: var(--section-space);
+  }
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Label on the left, content on the right. Used for skills, jobs and school. */
+  .list-row {
+    display: grid;
+    gap: 0.75rem 2rem;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-heading + .list-row,
+  .section-heading + dl > .list-row:first-child {
+    padding-top: 0.5rem;
+  }
+  .list-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  dl > .list-row {
+    padding-block: 1.25rem;
+  }
+
+  .bullets {
+    list-style: disc;
+    padding-left: 1.2rem;
+  }
+  .bullets > li + li {
+    margin-top: 0.6rem;
+  }
+  .bullets > li::marker {
+    color: var(--accent-1);
+  }
+
+  .card {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--card) 70%, transparent);
+    transition: border-color 0.2s ease;
+  }
+  a.card:hover {
+    border-color: rgba(var(--accent-1-rgb), 0.55);
+  }
+  .card.flex {
+    display: flex;
+  }
+
+  .text-link {
+    color: var(--link);
+  }
+  .text-link:hover,
+  a:hover > .text-link {
+    color: var(--foreground);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-primary {
+    background: #2f6fe4;
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #2560cc;
+  }
+  .btn-quiet {
+    border-color: oklch(1 0 0 / 18%);
+    color: var(--foreground);
+  }
+  .btn-quiet:hover {
+    border-color: oklch(1 0 0 / 40%);
+  }
+
+  /* Resume page: uses the whole screen width */
+  .resume-page {
+    width: 100%;
+    padding: calc(var(--nav-height) + 1.5rem) clamp(0.75rem, 2vw, 2rem) var(--section-space);
+  }
+  .resume-sheet {
+    position: relative;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .resume-sheet + .resume-sheet {
+    margin-top: 1rem;
+  }
+  .resume-sheet canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .resume-sheet > a {
+    position: absolute;
+    z-index: 2;
+    border-radius: 2px;
+  }
+  .resume-text {
+    position: absolute;
+    inset: 0;
+    line-height: 1;
+    text-align: initial;
+    text-size-adjust: none;
+    forced-color-adjust: none;
+    --min-font-size: 1;
+    --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+    --min-font-size-inv: calc(1 / var(--min-font-size));
+  }
+  .resume-text :is(span, br) {
+    position: absolute;
+    color: transparent;
+    white-space: pre;
+    transform-origin: 0% 0%;
+  }
+  .resume-text > :not(.markedContent),
+  .resume-text .markedContent span:not(.markedContent) {
+    --font-height: 0;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+    --scale-x: 1;
+    --rotate: 0deg;
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  }
+  .resume-text .markedContent {
+    display: contents;
   }
 
   /* Fluid spacing helpers */
@@ -420,7 +569,7 @@
   }
 
   /* ============================================================
-     ACCENT SYSTEM — blue→purple signature gradient helpers.
+     ACCENT SYSTEM - blue→purple signature gradient helpers.
      Use these instead of hard-coded colors so the palette stays
      consistent across every component.
      ============================================================ */
@@ -446,7 +595,7 @@
   }
 
   /* ============================================================
-     MOTION LANGUAGE — standardized durations, easing & distances
+     MOTION LANGUAGE - standardized durations, easing & distances
      so every interaction feels like one design system (per audit).
        fast  = 180ms  (color/opacity)
        base  = 220ms  (lifts, shadows, transforms)
@@ -461,7 +610,7 @@
     --lift: -4px;   /* standard hover lift distance */
   }
 
-  /* Interactive link — gray→white weight shift + sliding underline
+  /* Interactive link - gray→white weight shift + sliding underline
      (restrained: no color change, per audit reference). */
   .link-anim {
     position: relative;
@@ -515,7 +664,7 @@
   }
 
   /* ============================================================
-     SPOTLIGHT CARD — a radial glow follows the pointer across the
+     SPOTLIGHT CARD - a radial glow follows the pointer across the
      card (JS sets --mx / --my as percentages). Every card/box gets
      a reaction when hovered. Pair with .card-lift for the raise.
      ============================================================ */
@@ -577,7 +726,7 @@
     z-index: 2;
   }
 
-  /* Magnetic / glow button — pointer-following sheen for CTAs */
+  /* Magnetic / glow button - pointer-following sheen for CTAs */
   .btn-glow {
     position: relative;
     overflow: hidden;
@@ -621,13 +770,6 @@
   0%, 100% { transform: scaleY(0.35); }
   50% { transform: scaleY(1); }
 }
-/* Typing headline: long roles ("Cloud Automation Enthusiast") wrap on
-   small phones, so reserve the second line to prevent layout shift. */
-.typing-line { min-height: 1.8em; }
-@media (max-width: 430px) {
-  .typing-line { min-height: 3.5em; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .eq-bar { animation: none; transform: scaleY(0.7); }
   .pipeline-flow { animation: none; stroke-dasharray: none; stroke-opacity: 0.18; }

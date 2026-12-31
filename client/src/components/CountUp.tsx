@@ -1,5 +1,5 @@
 /* ============================================================
-   CountUp — animates a numeric value from 0 to its target when
+   CountUp - animates a numeric value from 0 to its target when
    scrolled into view. Preserves any non-numeric prefix/suffix
    (e.g. "< 2min", "99.9%", "40+", "~160KB") by only animating
    the first number it finds in the string.

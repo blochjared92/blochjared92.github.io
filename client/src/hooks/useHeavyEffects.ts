@@ -1,5 +1,5 @@
 /* ============================================================
-   useHeavyEffects — one place to decide whether the decorative,
+   useHeavyEffects - one place to decide whether the decorative,
    GPU-hungry layers (particle canvas, hero mesh) should render.
 
    Off when any of these are true:

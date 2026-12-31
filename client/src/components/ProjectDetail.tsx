@@ -1,11 +1,10 @@
 /* ============================================================
-   /project/:id — individual project case-study page.
-   Problem → solution narrative, metrics, challenges, and impact.
-   Prev/next navigation between projects. Blue → purple palette.
+   /project/:id - individual project case-study page.
+   Overview, numbers, problems, and links to the other projects.
    ============================================================ */
 import { EASE } from "@/lib/motion";
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, AnimatePresence } from "framer-motion";
 import { useParams, Link } from "wouter";
 import { projects, getProject } from "@/data/projects";
 import { ArrowLeft, ArrowRight, Github, ExternalLink, CheckCircle2, Circle, Zap, Compass, Info } from "lucide-react";
@@ -21,12 +20,13 @@ const section = {
   }),
 };
 
-/* Challenges list with a left "pipeline" border that fills top-to-bottom
-   tied to scroll progress through the section — like a stage executing. */
+/* Challenges list with a bar on the left that fills as you scroll. Both
+   offsets use the same line on the screen (70% down), so the end of the
+   bar always sits level with that line and reaches the last item. */
 function ChallengesSection({
   challenges,
   accent,
-  title = "Challenges & Solutions",
+  title = "Problems I ran into",
 }: {
   challenges: { challenge: string; solution: string }[];
   accent: string;
@@ -35,9 +35,8 @@ function ChallengesSection({
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 0.8", "end 0.4"],
+    offset: ["start 0.7", "end 0.7"],
   });
-  const height = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <motion.section
@@ -47,16 +46,16 @@ function ChallengesSection({
       animate="show"
       className="mb-[clamp(2.5rem,4vw,3.5rem)]"
     >
-      <h2 className="fluid-h3 font-bold mb-5" style={{ fontFamily: "Syne, sans-serif" }}>{title}</h2>
-      <div ref={ref} className="relative pl-4">
+      <h2 className="fluid-h3 font-bold mb-5">{title}</h2>
+      <div ref={ref} className="relative pl-6">
         {/* Track */}
         <div className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full" style={{ background: `${accent}22` }} />
         {/* Progress fill */}
         <motion.div
-          className="absolute left-0 top-0 w-[2px] rounded-full"
-          style={{ height, background: `linear-gradient(180deg, ${accent}, ${accent}66)`, boxShadow: `0 0 8px ${accent}88` }}
+          className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full origin-top"
+          style={{ scaleY: scrollYProgress, background: accent }}
         />
-        <div className="space-y-5">
+        <div className="space-y-7">
           {challenges.map((c, i) => (
             <div key={i}>
               <p className="fluid-small font-semibold text-foreground mb-1">{c.challenge}</p>
@@ -121,22 +120,21 @@ function ProjectContent({
   const isConcept = project.status === "concept";
 
   return (
-    <div className="container mx-auto" style={{ paddingTop: "calc(var(--nav-height) + clamp(1rem,3vw,2rem))", paddingBottom: "clamp(4rem,8vw,7rem)" }}>
+    <div className="container mx-auto" style={{ paddingTop: "calc(var(--nav-height) + clamp(1.5rem,4vw,3rem))", paddingBottom: "var(--section-space)" }}>
         {/* Back link */}
         <Link
           href="/projects"
           className="link-anim inline-flex items-center gap-2 mb-8 text-sm"
-          style={{ fontFamily: "Fira Code, monospace" }}
         >
           <ArrowLeft className="w-4 h-4" /> All Projects
         </Link>
 
         {/* Header */}
         <motion.header custom={0} variants={section} initial="hidden" animate="show" className="max-w-3xl">
-          <p className="mb-2 text-sm tracking-[0.2em] uppercase" style={{ fontFamily: "Fira Code, monospace", color: isConcept ? "#fbbf24" : accent }}>
-            {isConcept ? "Concept — Planned" : "Case Study"}
+          <p className="mb-2 text-sm" style={{ color: isConcept ? "var(--muted-foreground)" : accent }}>
+            {isConcept ? "Planned" : "Project"}
           </p>
-          <h1 className="fluid-h1 font-bold mb-3" style={{ fontFamily: "Syne, sans-serif" }}>
+          <h1 className="fluid-h1 font-bold mb-3">
             {project.title}
           </h1>
           <p className="fluid-body-lg text-muted-foreground">{project.subtitle}</p>
@@ -144,12 +142,11 @@ function ProjectContent({
           {isConcept && (
             <div
               className="flex items-start gap-3 rounded-lg p-4 border mt-5"
-              style={{ borderColor: "rgba(251,191,36,0.35)", background: "rgba(251,191,36,0.06)" }}
+              style={{ borderColor: "var(--border)", background: "color-mix(in srgb, var(--card) 60%, transparent)" }}
             >
-              <Info className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#fbbf24" }} />
+              <Info className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--accent-1)" }} />
               <p className="fluid-small" style={{ color: "var(--foreground)" }}>
-                This hasn't been built yet. Everything below is the plan and the technical
-                decisions I'd make — not a claim of finished, shipped work.
+                I haven't built this one yet. This is the plan so far.
               </p>
             </div>
           )}
@@ -157,16 +154,14 @@ function ProjectContent({
           <div className="flex flex-wrap gap-3 mt-6">
             {project.github && (
               <a href={project.github} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm card-lift accent-border"
-                style={{ fontFamily: "Fira Code, monospace", color: "#c7d2fe", background: "rgba(99,102,241,0.06)" }}>
+                className="btn btn-quiet">
                 <Github className="w-4 h-4" /> GitHub
               </a>
             )}
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm text-white card-lift"
-                style={{ fontFamily: "Fira Code, monospace", background: "var(--accent-gradient)" }}>
-                <ExternalLink className="w-4 h-4" /> Live Demo
+                className="btn btn-primary">
+                <ExternalLink className="w-4 h-4" /> Live site
               </a>
             )}
           </div>
@@ -194,7 +189,7 @@ function ProjectContent({
             <div className="grid grid-cols-3 gap-3">
               {project.metrics.map((m) => (
                 <div key={m.label} className="rounded-lg p-4 text-center border" style={{ borderColor: "var(--border)", background: `${accent}0a` }}>
-                  <div className="fluid-h3 font-bold mb-1" style={{ fontFamily: "Syne, sans-serif", color: accent }}>
+                  <div className="fluid-h3 font-bold mb-1" style={{ color: accent }}>
                     <CountUp value={m.value} />
                   </div>
                   <div className="fluid-xs" style={{ color: "var(--muted-foreground)" }}>{m.label}</div>
@@ -205,8 +200,8 @@ function ProjectContent({
 
           {/* Key features (or, for a concept project, the planned approach) */}
           <motion.section custom={4} variants={section} initial="hidden" animate="show" className="mb-[clamp(2.5rem,4vw,3.5rem)]">
-            <h2 className="fluid-h3 font-bold mb-5" style={{ fontFamily: "Syne, sans-serif" }}>
-              {isConcept ? "Planned Approach" : "Key Features"}
+            <h2 className="fluid-h3 font-bold mb-5">
+              {isConcept ? "The plan" : "How it works"}
             </h2>
             <ul className="space-y-3">
               {project.highlights.map((h) => (
@@ -227,7 +222,7 @@ function ProjectContent({
             <ChallengesSection
               challenges={project.challenges}
               accent={accent}
-              title={isConcept ? "Open Questions I'm Still Working Through" : "Challenges & Solutions"}
+              title={isConcept ? "Still figuring out" : "Problems I ran into"}
             />
           )}
 
@@ -247,11 +242,11 @@ function ProjectContent({
 
           {/* Tech tags */}
           <motion.section custom={7} variants={section} initial="hidden" animate="show" className="mb-[clamp(2.5rem,4vw,3.5rem)]">
-            <h2 className="fluid-h4 font-bold mb-4" style={{ fontFamily: "Syne, sans-serif" }}>Built With</h2>
+            <h2 className="fluid-h4 font-bold mb-4">Built with</h2>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span key={tag} className="px-3 py-1.5 rounded-full text-xs border text-muted-foreground"
-                  style={{ borderColor: "var(--border)", fontFamily: "Fira Code, monospace" }}>
+                  style={{ borderColor: "var(--border)" }}>
                   {tag}
                 </span>
               ))}
@@ -262,20 +257,20 @@ function ProjectContent({
         {/* Prev / next */}
         <div className="flex items-stretch justify-between gap-4 pt-8 border-t" style={{ borderColor: "var(--border)" }}>
           {prev ? (
-            <Link href={`/project/${prev.id}`} className="group flex items-center gap-3 spotlight rounded-lg p-4 border flex-1 max-w-[48%]" style={{ borderColor: "var(--border)" }}>
+            <Link href={`/project/${prev.id}`} className="group flex items-center gap-3 card p-4 flex-1 max-w-[48%]" style={{ borderColor: "var(--border)" }}>
               <ArrowLeft className="w-4 h-4 flex-shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" />
               <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Previous</div>
-                <div className="fluid-xs font-medium text-foreground truncate" style={{ fontFamily: "Fira Code, monospace" }}>{prev.title}</div>
+                <div className="fluid-xs font-medium text-foreground truncate">{prev.title}</div>
               </div>
             </Link>
           ) : <div className="flex-1 max-w-[48%]" />}
 
           {next ? (
-            <Link href={`/project/${next.id}`} className="group flex items-center justify-end gap-3 spotlight rounded-lg p-4 border flex-1 max-w-[48%] text-right" style={{ borderColor: "var(--border)" }}>
+            <Link href={`/project/${next.id}`} className="group flex items-center justify-end gap-3 card p-4 flex-1 max-w-[48%] text-right" style={{ borderColor: "var(--border)" }}>
               <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Next</div>
-                <div className="fluid-xs font-medium text-foreground truncate" style={{ fontFamily: "Fira Code, monospace" }}>{next.title}</div>
+                <div className="fluid-xs font-medium text-foreground truncate">{next.title}</div>
               </div>
               <ArrowRight className="w-4 h-4 flex-shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" />
             </Link>

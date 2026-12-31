@@ -1,5 +1,5 @@
 /* ============================================================
-   DESIGN: Dark Ops Dashboard — floating particle field.
+   DESIGN: Dark Ops Dashboard - floating particle field.
    Enhancements:
    - Audio-reactive: when music plays, brightness/line intensity
      "breathes" with the ambient pad via a shared AnalyserNode.
@@ -58,7 +58,7 @@ export default function ParticleField({ count = 40 }: { count?: number }) {
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
     }));
 
-    // Scroll parallax — translate the canvas slower than the page.
+    // Scroll parallax - translate the canvas slower than the page.
     let scrollY = window.scrollY;
     const onScroll = () => { scrollY = window.scrollY; };
     window.addEventListener("scroll", onScroll, { passive: true });

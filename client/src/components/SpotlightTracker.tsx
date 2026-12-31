@@ -1,5 +1,5 @@
 /* ============================================================
-   SpotlightTracker — keeps the pointer-follow glow on .spotlight
+   SpotlightTracker - keeps the pointer-follow glow on .spotlight
    and .btn-glow elements working, without drawing a custom cursor.
    (The visible custom cursor was removed; this is the minimal bit
    needed so hover glows still track the pointer.)

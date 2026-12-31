@@ -1,7 +1,6 @@
 /* ============================================================
-   /writing/:slug — single post. Draft posts render with a visible
-   DRAFT badge so they stay previewable without being mistaken for
-   a published, finished piece.
+   /writing/:slug - single post. Draft posts are only visible
+   in local dev, with a DRAFT badge. The live site returns a 404 for them.
    ============================================================ */
 import { EASE } from "@/lib/motion";
 import { motion } from "framer-motion";
@@ -23,7 +22,8 @@ export default function WritingPost() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getPost(slug) : undefined;
 
-  if (!post) return <NotFound />;
+  // Drafts can be previewed with `pnpm dev` but are never shown on the live site.
+  if (!post || (post.draft && !import.meta.env.DEV)) return <NotFound />;
 
   return (
     <div className="min-h-screen text-foreground">
@@ -46,7 +46,7 @@ export default function WritingPost() {
                 className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border"
                 style={{ fontFamily: "Fira Code, monospace", color: "#fca5a5", borderColor: "rgba(248,113,113,0.4)", background: "rgba(248,113,113,0.08)" }}
               >
-                Draft — not yet published
+                Draft · Not yet published
               </span>
             )}
           </div>
