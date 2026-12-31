@@ -20,18 +20,18 @@ export default function ProjectsPage() {
       <div className="container">
         <h1 className="fluid-h1 font-bold mb-5">Projects</h1>
         <p className="fluid-body text-muted-foreground max-w-xl">
-          Things I build on my own time to learn how they work.
+          Personal projects in platform engineering, automation, and application deployment.
         </p>
       </div>
       <section className="section">
         <div className="container">
-          <SectionHeading title="Built" />
+          <SectionHeading title="Completed" />
           <Grid items={built} />
         </div>
       </section>
       <section className="section">
         <div className="container">
-          <SectionHeading title="Up next" />
+          <SectionHeading title="Planned" />
           <Grid items={planned} />
         </div>
       </section>

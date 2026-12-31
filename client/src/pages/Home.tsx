@@ -23,7 +23,7 @@ export default function Home() {
             title="Projects"
             action={
               <Link href="/projects" className="text-link inline-flex items-center gap-1.5 fluid-small">
-                All projects <ArrowRight className="w-4 h-4" />
+                All Projects <ArrowRight className="w-4 h-4" />
               </Link>
             }
           />
@@ -47,7 +47,7 @@ export default function Home() {
               <span className="block fluid-small text-muted-foreground mt-1">Red Hat, October 2025</span>
             </span>
             <span className="text-link hidden sm:inline-flex items-center gap-1.5 fluid-small">
-              View badge <ExternalLink className="w-3.5 h-3.5" />
+              View Badge <ExternalLink className="w-3.5 h-3.5" />
             </span>
           </a>
         </div>
@@ -55,10 +55,10 @@ export default function Home() {
 
       <section id="contact" className="section">
         <div className="container">
-          <SectionHeading title="Say hi" />
+          <SectionHeading title="Get In Touch" />
           <p className="fluid-body text-muted-foreground max-w-xl mb-8">
-            I'm always happy to talk OpenShift, homelabs, or whatever board game you think I should
-            try next. I'm open to hearing about opportunities too.
+            I'm always open to hearing about opportunities and connecting with other engineers
+            working on platform engineering, OpenShift, and CI/CD.
           </p>
           <ContactLinks />
         </div>

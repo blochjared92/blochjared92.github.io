@@ -1,7 +1,8 @@
 /* ============================================================
    Tools grouped by category, one row each. Brand icons come from
-   the Simple Icons CDN.
+   the Simple Icons CDN. Hovering a tool lights it up in its brand color.
    ============================================================ */
+import type { CSSProperties } from "react";
 import { Cloud } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
@@ -22,7 +23,7 @@ const skillCategories: { label: string; skills: Skill[] }[] = [
     ],
   },
   {
-    label: "CI/CD and automation",
+    label: "CI/CD & Automation",
     skills: [
       { name: "GitHub Actions", slug: "githubactions", hex: "2088FF" },
       { name: "Jenkins", slug: "jenkins", hex: "D24939" },
@@ -32,7 +33,7 @@ const skillCategories: { label: string; skills: Skill[] }[] = [
     ],
   },
   {
-    label: "Infrastructure as code",
+    label: "Infrastructure as Code",
     skills: [
       { name: "Terraform", slug: "terraform", hex: "7B42BC" },
       { name: "Kustomize", slug: "kubernetes", hex: "326CE5" },
@@ -52,7 +53,7 @@ const skillCategories: { label: string; skills: Skill[] }[] = [
     ],
   },
   {
-    label: "Cloud and messaging",
+    label: "Cloud & Messaging",
     skills: [
       { name: "AWS", cloud: true },
       { name: "Azure", cloud: true },
@@ -73,12 +74,8 @@ const skillCategories: { label: string; skills: Skill[] }[] = [
 function SkillPill({ skill }: { skill: Skill }) {
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm"
-      style={{
-        color: "var(--foreground)",
-        borderColor: "var(--border)",
-        background: "color-mix(in srgb, var(--card) 60%, transparent)",
-      }}
+      className="skill-pill inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm"
+      style={{ "--brand": skill.hex ? `#${skill.hex}` : "var(--accent-1)" } as CSSProperties}
     >
       {skill.slug ? (
         <img
@@ -105,10 +102,10 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="section">
       <div className="container">
-        <SectionHeading title="What I work with" />
+        <SectionHeading title="What I Work With" />
         <dl>
           {skillCategories.map((cat) => (
-            <div key={cat.label} className="list-row md:grid-cols-[14rem_minmax(0,1fr)]">
+            <div key={cat.label} className="skill-row list-row md:grid-cols-[14rem_minmax(0,1fr)]">
               <dt className="fluid-body font-medium text-foreground">{cat.label}</dt>
               <dd className="flex flex-wrap gap-2">
                 {cat.skills.map((skill) => (

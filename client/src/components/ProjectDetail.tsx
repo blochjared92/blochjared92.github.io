@@ -1,6 +1,6 @@
 /* ============================================================
    /project/:id - individual project case-study page.
-   Overview, numbers, problems, and links to the other projects.
+   Overview, numbers, design decisions, and links to the other projects.
    ============================================================ */
 import { EASE } from "@/lib/motion";
 import { useEffect, useRef } from "react";
@@ -20,15 +20,15 @@ const section = {
   }),
 };
 
-/* Challenges list with a bar on the left that fills as you scroll. Both
+/* Design decisions list with a bar on the left that fills as you scroll. Both
    offsets use the same line on the screen (70% down), so the end of the
    bar always sits level with that line and reaches the last item. */
-function ChallengesSection({
-  challenges,
+function DecisionsSection({
+  decisions,
   accent,
-  title = "Problems I ran into",
+  title = "Design Decisions",
 }: {
-  challenges: { challenge: string; solution: string }[];
+  decisions: { decision: string; rationale: string }[];
   accent: string;
   title?: string;
 }) {
@@ -56,10 +56,10 @@ function ChallengesSection({
           style={{ scaleY: scrollYProgress, background: accent }}
         />
         <div className="space-y-7">
-          {challenges.map((c, i) => (
+          {decisions.map((c, i) => (
             <div key={i}>
-              <p className="fluid-small font-semibold text-foreground mb-1">{c.challenge}</p>
-              <p className="fluid-small" style={{ color: "var(--muted-foreground)" }}>{c.solution}</p>
+              <p className="fluid-small font-semibold text-foreground mb-1">{c.decision}</p>
+              <p className="fluid-small" style={{ color: "var(--muted-foreground)" }}>{c.rationale}</p>
             </div>
           ))}
         </div>
@@ -146,7 +146,7 @@ function ProjectContent({
             >
               <Info className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--accent-1)" }} />
               <p className="fluid-small" style={{ color: "var(--foreground)" }}>
-                I haven't built this one yet. This is the plan so far.
+                This project is in the planning stage. The sections below describe the intended design.
               </p>
             </div>
           )}
@@ -161,7 +161,7 @@ function ProjectContent({
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noopener noreferrer"
                 className="btn btn-primary">
-                <ExternalLink className="w-4 h-4" /> Live site
+                <ExternalLink className="w-4 h-4" /> Live Site
               </a>
             )}
           </div>
@@ -201,7 +201,7 @@ function ProjectContent({
           {/* Key features (or, for a concept project, the planned approach) */}
           <motion.section custom={4} variants={section} initial="hidden" animate="show" className="mb-[clamp(2.5rem,4vw,3.5rem)]">
             <h2 className="fluid-h3 font-bold mb-5">
-              {isConcept ? "The plan" : "How it works"}
+              {isConcept ? "Planned Approach" : "Key Features"}
             </h2>
             <ul className="space-y-3">
               {project.highlights.map((h) => (
@@ -217,12 +217,12 @@ function ProjectContent({
             </ul>
           </motion.section>
 
-          {/* Challenges & solutions (or, for a concept project, open questions) */}
-          {project.challenges && project.challenges.length > 0 && (
-            <ChallengesSection
-              challenges={project.challenges}
+          {/* Design decisions (or, for a planned project, open questions) */}
+          {project.decisions && project.decisions.length > 0 && (
+            <DecisionsSection
+              decisions={project.decisions}
               accent={accent}
-              title={isConcept ? "Still figuring out" : "Problems I ran into"}
+              title={isConcept ? "Open Design Questions" : "Design Decisions"}
             />
           )}
 
@@ -242,7 +242,7 @@ function ProjectContent({
 
           {/* Tech tags */}
           <motion.section custom={7} variants={section} initial="hidden" animate="show" className="mb-[clamp(2.5rem,4vw,3.5rem)]">
-            <h2 className="fluid-h4 font-bold mb-4">Built with</h2>
+            <h2 className="fluid-h4 font-bold mb-4">Built With</h2>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span key={tag} className="px-3 py-1.5 rounded-full text-xs border text-muted-foreground"

@@ -21,7 +21,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <p className="fluid-small text-muted-foreground mb-6">{project.subtitle}</p>
         <p className="fluid-small mt-auto flex items-center justify-between gap-3">
           <span className="text-link inline-flex items-center gap-1.5">
-            {project.status === "concept" ? "See the plan" : "Read more"}
+            {project.status === "concept" ? "View Plan" : "View Details"}
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </span>
           {project.status === "concept" && <span className="text-muted-foreground">Planned</span>}

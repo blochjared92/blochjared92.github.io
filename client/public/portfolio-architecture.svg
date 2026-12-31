@@ -63,9 +63,9 @@
   <!-- Finding callout -->
   <g font-family="Fira Code, ui-monospace, monospace">
     <rect x="40" y="290" width="720" height="112" rx="12" fill="#0d1526" stroke="url(#accent)" stroke-opacity="0.35"/>
-    <text x="66" y="320" fill="#8b5cf6" font-size="11" letter-spacing="1.5">FROM THE BUILD AUDIT</text>
+    <text x="66" y="320" fill="#8b5cf6" font-size="11" letter-spacing="1.5">BUILD OPTIMIZATION</text>
     <text x="66" y="346" fill="#e6ecf7" font-size="14">$ vite build  →  built index.html: 368KB (before) → 1.2KB (after)</text>
-    <text x="66" y="368" fill="#8b93a8" font-size="12">An unconditional dev-tooling plugin was inlining its runtime into every page.</text>
-    <text x="66" y="386" fill="#8b93a8" font-size="12">Gated it to dev-only in vite.config.ts: same behavior, ~367KB lighter per load.</text>
+    <text x="66" y="368" fill="#8b93a8" font-size="12">Development tooling is excluded from production builds in vite.config.ts.</text>
+    <text x="66" y="386" fill="#8b93a8" font-size="12">Each page load is about 367KB lighter, with identical behavior.</text>
   </g>
 </svg>

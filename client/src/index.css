@@ -295,6 +295,63 @@
     padding-block: 1.25rem;
   }
 
+  /* Skills: a tool lifts and takes on its brand color, and the row label follows */
+  .skill-pill {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
+    cursor: default;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .skill-pill img,
+  .skill-pill svg {
+    transition: transform 0.2s ease;
+  }
+  .skill-row dt {
+    transition: color 0.2s ease;
+  }
+  @media (hover: hover) {
+    .skill-pill:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand);
+      background: color-mix(in srgb, var(--brand) 18%, var(--card));
+      box-shadow: 0 6px 20px -6px var(--brand);
+    }
+    .skill-pill:hover :is(img, svg) {
+      transform: scale(1.2);
+    }
+    .skill-row:hover dt {
+      color: var(--link);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skill-pill:hover,
+    .skill-pill:hover :is(img, svg) {
+      transform: none;
+    }
+  }
+
+  /* The height is reserved so the page doesn't move while the text types */
+  .typing-line {
+    font-family: Syne, sans-serif;
+    font-size: clamp(1.05rem, 5vw, 1.6rem);
+    line-height: 1.4;
+    min-height: 1.4em;
+    white-space: nowrap;
+  }
+
+  .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+    background: color-mix(in srgb, var(--accent-1) 7%, var(--card));
+  }
+
   .bullets {
     list-style: disc;
     padding-left: 1.2rem;
