@@ -97,25 +97,25 @@ export const interests = [
   {
     title: "Music",
     text: "I've played viola for 13 years. In college I was president of The Spartan Dischords, MSU's oldest a cappella group. We toured other colleges, sang at a few halftime shows, and performed live on air at the Detroit tree lighting.",
-    slots: ["Spartan Dischords"],
+    slots: ["The Spartan Dischords performing at a Michigan State basketball game"],
     photos: photosFor("music"),
   },
   {
     title: "Staying Active",
     text: "Hiking, pickleball, ultimate frisbee, rock climbing, whatever's on offer. Put me in a forest and I'll lose an hour to an interesting rock.",
-    slots: ["Climbing", "Frisbee", "Hiking"],
+    slots: ["Hiking", "Climbing", "Frisbee"],
     photos: photosFor("active"),
   },
   {
     title: "Board & Card Games",
     text: "Euchre (Michigan rules, obviously), Hearts, Egyptian Rat Screw, Wingspan, Catan, Everdell, Clank. If there's a table and a deck of cards, I'm in.",
-    slots: ["Game Night"],
+    slots: ["Board game shelf"],
     photos: photosFor("games"),
   },
   {
     title: "Cooking",
     text: "Recipes are a starting point. I'd rather see what's in the fridge and find out what happens.",
-    slots: ["Cooking"],
+    slots: ["Homemade pretzels"],
     photos: photosFor("cooking"),
   },
 ];

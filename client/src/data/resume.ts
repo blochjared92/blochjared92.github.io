@@ -10,7 +10,7 @@ export const resume = {
   location: "Lansing, Michigan",
   phone: "+1 248-697-6535",
   summary:
-    "OpenShift Administrator and Red Hat Certified System Administrator with a Computer Science foundation and end-to-end ownership of enterprise platform, CI/CD, and observability systems. Focused on DevOps, distributed systems, and SRE practice, connecting infrastructure and software engineering to build reliable, automated environments and to help other engineers grow.",
+    "I'm an OpenShift administrator and Red Hat Certified System Administrator who helps run the platform other engineers build and deploy on. My work spans cluster administration, CI/CD, and monitoring, from automating deployments to tracking down the cause when one fails. I also mentor junior engineers and am working toward a master's in computer science.",
   experience: [
     {
       role: "Application Infrastructure Engineer / OpenShift Administrator",

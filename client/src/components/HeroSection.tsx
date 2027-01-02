@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
-const PROFILE_IMG = "/Israel_pic.webp";
+const PROFILE_IMG = "/headshot.webp";
 
 const facts = [
   { label: "Work", value: "Application Infrastructure Engineer, Auto-Owners Insurance" },

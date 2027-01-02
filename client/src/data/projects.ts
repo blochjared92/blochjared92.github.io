@@ -61,14 +61,14 @@ export const projects: Project[] = [
     // These come from the `vite build` output.
     metrics: [
       { label: "Initial JS + CSS (gzip)", value: "169KB" },
-      { label: "Image Size Reduction", value: "96%" },
+      { label: "Image Size Reduction", value: "98%" },
       { label: "Build Time", value: "<3s" },
     ],
     decisions: [
       { decision: "Centralized Design Tokens", rationale: "Color, spacing, and card styles are defined once and shared across every page, so the design stays consistent and global changes happen in one place." },
       { decision: "Adaptive Visual Effects", rationale: "The particle canvas only runs when the device supports it. It is disabled on small screens, low-core hardware, and reduced-motion settings to protect performance and accessibility." },
       { decision: "Separate Development and Production Builds", rationale: "Development tooling is restricted to the local dev server through the Vite config, which reduced the built index.html from 368KB to 1.2KB." },
-      { decision: "WebP Image Delivery", rationale: "Images are encoded as WebP and sized for their display dimensions. The profile photo went from 709KB to 28KB, a 96% reduction." },
+      { decision: "WebP Image Delivery", rationale: "Images are encoded as WebP and sized for their display dimensions. The profile photo went from 1.9MB to 34KB, a 98% reduction." },
       { decision: "Route-Level Code Splitting", rationale: "The homepage is bundled up front as the most common entry point, and every other route loads on demand to keep the initial download small." },
     ],
     impact: "Result: a 1.2KB HTML entry point, on-demand route loading, and a fully automated path from commit to production.",

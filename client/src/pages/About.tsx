@@ -85,7 +85,7 @@ export default function About() {
                 <div className="flex gap-1" style={{ aspectRatio: "16 / 9" }}>
                   {slots.map((label, i) =>
                     photos[i] ? (
-                      <img key={label} src={photos[i]} alt="" loading="lazy" className="flex-1 min-w-0 h-full object-cover" />
+                      <img key={label} src={photos[i]} alt={label} loading="lazy" className="flex-1 min-w-0 h-full object-cover" />
                     ) : (
                       <div key={label} className="photo-placeholder flex-1 min-w-0">
                         <ImagePlus className="w-6 h-6" aria-hidden="true" />

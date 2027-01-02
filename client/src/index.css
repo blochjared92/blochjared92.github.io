@@ -290,27 +290,15 @@
   .section-heading[data-seen]::after {
     width: 5rem;
   }
-  /* The gradient sits behind the text and slides across on hover */
   .section-heading h2 {
-    background: linear-gradient(90deg, var(--accent-1), var(--accent-2) 50%, var(--foreground) 50%) 100% 0 / 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--foreground);
     opacity: 0;
     transform: translateX(-16px);
-    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.5s ease;
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .section-heading[data-seen] h2 {
     opacity: 1;
     transform: none;
-  }
-  @media (hover: hover) {
-    .section-heading:hover::after {
-      width: 100%;
-    }
-    .section-heading:hover h2 {
-      background-position: 0 0;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .section-heading::after,

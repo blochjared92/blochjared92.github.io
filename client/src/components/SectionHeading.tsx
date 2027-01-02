@@ -3,8 +3,7 @@
    the right, thin rule underneath.
 
    When it scrolls into view the title slides in and a short accent
-   line draws itself on the rule. On hover the line runs the full
-   width and the title picks up the accent gradient.
+   line draws itself on the rule. It does not react to hover.
    (Styles: .section-heading in index.css)
    ============================================================ */
 import { useRef, type ReactNode } from "react";
